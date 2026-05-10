@@ -403,8 +403,8 @@ def human_feedback(
                     return PreReviewResult.model_validate(response).improved_output
                 reviewed = llm_inst.call(messages)
                 return reviewed if isinstance(reviewed, str) else str(reviewed)
-            except Exception:
-                return method_output  # fallback to raw output on any failure
+            except Exception as e:
+                raise e  # propagate the exception
 
         def _distill_and_store_lessons(
             flow_instance: Flow[Any], method_output: Any, raw_feedback: str
